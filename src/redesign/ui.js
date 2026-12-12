@@ -10,6 +10,7 @@ import {
   useVelocity,
 } from "framer-motion";
 import { useReducedMotion } from "./motion";
+import { cardImages } from "./cardImages";
 
 export const EASE = [0.16, 1, 0.3, 1];
 
@@ -175,11 +176,11 @@ export function RevealLines({
         <span className="reveal-line" key={i}>
           <motion.span
             className="reveal-line-inner"
-            initial={reduced ? { opacity: 0 } : { y: "115%" }}
+            initial={reduced ? { opacity: 0 } : { y: "135%" }}
             animate={
               reduced
                 ? { opacity: show ? 1 : 0 }
-                : { y: show ? "0%" : "115%" }
+                : { y: show ? "0%" : "135%" }
             }
             transition={{ duration: 1, delay: delay + i * 0.09, ease: EASE }}
           >
@@ -357,21 +358,24 @@ export function Tags({ items, className = "" }) {
 /* Projects                                                                   */
 /* -------------------------------------------------------------------------- */
 export function ProjectCover({ project, eager = false, layered = false }) {
-  const supportingImage = project.gallery?.[0];
+  // Cards are small, so they load small files. New projects fall back to the originals.
+  const card = layered ? cardImages[project.slug] : null;
+  const supportingImage = card?.support || project.gallery?.[0]?.src;
   return (
     <div
       className={`cover cover-focused${layered && supportingImage ? " cover-layered" : ""}`}
       style={{ "--cover": project.color }}
     >
-      {layered && supportingImage && <img className="cover-support" src={supportingImage.src} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
-      <img src={project.image} alt={project.coverCaption || `${project.name} — ${project.title}`} loading={eager ? "eager" : "lazy"} decoding="async" />
+      {layered && supportingImage && <img className="cover-support" src={supportingImage} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+      <img src={card?.cover || project.image} alt={project.coverCaption || `${project.name} — ${project.title}`} loading={eager ? "eager" : "lazy"} decoding="async" />
     </div>
   );
 }
 
 /*
  * `onMount` animates the card as soon as it renders (used by the filterable
- * work index); otherwise it waits until it scrolls into view.
+ * work index); otherwise it waits until it scrolls into view. `quick` is the
+ * shorter version for cards that appear because a filter changed.
  */
 export function ProjectCard({
   project,
@@ -379,14 +383,15 @@ export function ProjectCard({
   delay = 0,
   heading: Heading = "h3",
   onMount = false,
+  quick = false,
 }) {
   const reduced = useReducedMotion();
   const Wrapper = onMount ? motion.div : Reveal;
   const wrapperProps = onMount
     ? {
-        initial: reduced ? { opacity: 0 } : { opacity: 0, y: 28 },
+        initial: reduced ? { opacity: 0 } : { opacity: 0, y: quick ? 8 : 28 },
         animate: reduced ? { opacity: 1 } : { opacity: 1, y: 0 },
-        transition: { duration: 0.7, delay, ease: EASE },
+        transition: { duration: quick ? 0.25 : 0.7, delay, ease: EASE },
       }
     : { delay };
   return (

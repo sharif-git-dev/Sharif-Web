@@ -28,6 +28,7 @@ npm run build
 | `src/redesign/Timeline.js` | The experience timeline (Home and Resume). |
 | `src/redesign/motion.js` | The animation preference (system setting plus the footer switch). |
 | `src/assets/Project_img/` | Project covers and gallery images. |
+| `src/assets/web/` | Light WebP copies the site loads for cards, large screens and portraits. Generated; don't edit by hand. |
 | `public/` | Favicon, app icons, social-share image, `index.html`. |
 | `_removed/` | Everything taken out during the audit, with a log of what and why. |
 
@@ -35,6 +36,7 @@ npm run build
 
 - **Change your title or bio:** `profile` in `data.js`.
 - **Add a project:** copy an entry in `projectEntries` in `data.js`, keep every field, then add its media entry in `projectMedia.js`. The work index, filters, case study page and tests pick it up.
+- **Make its card images light:** add the project to `CARDS` in `scripts/build_web_images.py`, run `python scripts/build_web_images.py` (needs Pillow), then add the two files to `src/redesign/cardImages.js`. Without this the card uses the full-size images.
 - **Change the accent colour:** `--accent` in `styles.css` (once for dark, once for light).
 - **Swap a project image:** update `projectMedia.js`. Each gallery image's `relatedTo` must match the deliverable heading it illustrates. Keep complete screens, explanatory captions and intentional image counts; WhisperLM uses one cover and one supporting image.
 

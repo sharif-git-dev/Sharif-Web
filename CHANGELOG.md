@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-12
+
+- Fixed large headlines cutting off the bottom of letters such as the "g" in "Intelligent".
+- Added light WebP images for project cards, large case-study screens, the portrait and testimonial photos. Images loaded on a phone drop from about 2.6 MB to 0.4 MB on Home and from 3.5 MB to 0.6 MB on Work. `scripts/build_web_images.py` generates them; the originals are unchanged.
+- Fixed the footer Animations switch so turning it on also restores thumbnail hover motion when the system asks for reduced motion.
+- Stopped the About toolkit from announcing every automatic change to screen readers; it now announces only the tool a visitor picks.
+- Made the Work filters respond faster: matching cards stay in place and new ones fade in within about a quarter of a second.
+- Tidied the phone footer and enlarged the touch area of its links, the logo, text links and contact links.
+
+## 2026-11-17
+
+- Added JobApply as a featured case study with its live Vercel deployment, GitHub source repository link, and product screens covering application tailoring, ranked job search, the five-stage pipeline, and AI provider settings.
+
 ## 2026-11-14
 
 - Rebuilt the portfolio with a shared dark/light design system, responsive navigation, case-study template and motion preferences.

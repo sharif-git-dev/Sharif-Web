@@ -366,8 +366,9 @@ main {
 .reveal-line {
   display: block;
   overflow: hidden;
-  padding-block: 0.06em 0.14em;
-  margin-block: -0.06em -0.14em;
+  /* Room below the baseline so descenders (g, y, p) are not cut by the mask. */
+  padding-block: 0.06em 0.26em;
+  margin-block: -0.06em -0.26em;
   padding-inline: 0.06em;
   margin-inline: -0.06em;
 }
@@ -1193,11 +1194,6 @@ main {
 :root[data-motion="reduce"] .project-card-link:is(:hover, :focus-visible) .cover-focused > img:not(.cover-support),
 :root[data-motion="reduce"] .gallery-image:hover img { transform: none; }
 :root[data-motion="reduce"] .project-card-link:hover .cover-support { transform: rotate(3deg); }
-@media (prefers-reduced-motion: reduce) {
-  .cover-focused > img, .gallery-image img { transition: none !important; }
-  .project-card-link:is(:hover, :focus-visible) .cover-focused > img:not(.cover-support), .gallery-image:hover img { transform: none !important; }
-  .project-card-link:hover .cover-support { transform: rotate(3deg); }
-}
 @media (max-width: 700px) { .story-media { grid-template-columns: 1fr; } }
 .project-card-body {
   padding-top: 20px;
@@ -2886,6 +2882,54 @@ main {
   }
   .cursor-badge {
     display: none;
+  }
+
+  /* Footer: copyright on its own line, controls side by side below it. */
+  .footer-bottom {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .footer-bottom > span {
+    flex-basis: 100%;
+  }
+  .motion-toggle {
+    margin-left: 0;
+  }
+  .motion-toggle,
+  .footer-top {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .footer-col {
+    gap: 0;
+  }
+  .footer-col a {
+    min-height: 44px;
+  }
+  .chip-button {
+    min-height: 44px;
+  }
+
+  /* Larger touch area without changing how these links look. */
+  .logo,
+  .text-link,
+  .back-link,
+  .case-prev-link,
+  .contact-email,
+  .language-list a {
+    position: relative;
+  }
+  .logo::after,
+  .text-link::after,
+  .back-link::after,
+  .case-prev-link::after,
+  .contact-email::after,
+  .language-list a::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    transform: translateY(-50%);
   }
 
   /* The orbit becomes a plain, tappable list. */

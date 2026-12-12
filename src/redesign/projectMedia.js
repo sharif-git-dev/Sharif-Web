@@ -1,5 +1,9 @@
 // Each supporting image belongs to a specific deliverable. The cover is not
 // repeated in the story, and website demos are labeled as website previews.
+import jobApplyTailor from '../assets/web/full/jobapply-tailor.webp';
+import jobApplySearch from '../assets/Project_img/JobApply/search.jpg';
+import jobApplyPipeline from '../assets/Project_img/JobApply/pipeline.jpg';
+import jobApplySettings from '../assets/Project_img/JobApply/settings.jpg';
 import whisperHome from '../assets/Project_img/WhisperLM/home.jpg';
 import whisperFeatures from '../assets/Project_img/WhisperLM/features.jpg';
 import resultsAI from '../assets/Project_img/ImmigrationPathFinder/results-ai.jpg';
@@ -11,8 +15,8 @@ import laws from '../assets/Project_img/CivicSol/laws-light.jpg';
 import map from '../assets/Project_img/CivicSol/map-light.jpg';
 import civicArabic from '../assets/Project_img/CivicSol/home-ar-light.jpg';
 import indicators from '../assets/Project_img/CivicSol/indicators-light.jpg';
-import ipm from '../assets/Project_img/Sorcero/IPM/(1).png';
-import article from '../assets/Project_img/Sorcero/IPM/(2).png';
+import ipm from '../assets/web/full/sorcero-ipm.webp';
+import article from '../assets/web/full/sorcero-article.webp';
 import system from '../assets/Project_img/Sorcero/Design System/(4).png';
 import summaries from '../assets/Project_img/Sorcero/PLS/(1).png';
 import insights from '../assets/Project_img/Sorcero/MIM/(1).png';
@@ -29,13 +33,22 @@ import student from '../assets/Project_img/ThumbnailSources/Ekhtibary/view-3.web
 import solbooksOverview from '../assets/Project_img/Curated/solbooks-overview.jpg';
 import solbooksSetup from '../assets/Project_img/Curated/solbooks-onboarding.jpg';
 import solbooksSystem from '../assets/Project_img/SOLBooks/type-system.png';
-import jtakOverview from '../assets/Project_img/JTak/cover.png';
-import jtakScreens from '../assets/Project_img/Curated/jtak-app-and-landing.jpg';
-import solHome from '../assets/Project_img/Curated/speed-of-light-home-services.jpg';
-import solArticles from '../assets/Project_img/Curated/speed-of-light-articles.jpg';
+import jtakOverview from '../assets/web/full/jtak-cover.webp';
+import jtakScreens from '../assets/web/full/jtak-app-and-landing.webp';
+import solHome from '../assets/web/full/speed-of-light-home.webp';
+import solArticles from '../assets/web/full/speed-of-light-articles.webp';
 
 const frame = (src, title, caption, relatedTo) => ({ src, title, caption, relatedTo });
 export const projectMedia = {
+  JobApply: {
+    image: jobApplyTailor,
+    coverCaption: 'The application workspace pairs the original job posting with a fit breakdown, matched keywords, tailored cover letter, printable resume and screening answers.',
+    gallery: [
+      frame(jobApplySearch, 'Ranked multi-board job search', 'Live remote roles across connected job boards are filtered by region and ranked against your profile skills.', 'Multi-board remote job search'),
+      frame(jobApplyPipeline, 'Five-stage application tracker', 'Saved roles move from Saved through Applied, Interviewing, Offer and Closed with match scores at a glance.', 'Application pipeline & form autofill'),
+      frame(jobApplySettings, 'Local and cloud AI with a spend cap', 'Choose local models via Ollama or LM Studio, free cloud tiers or paid APIs guarded by a configurable budget cap.', 'Local-first privacy & AI budget guard'),
+    ],
+  },
   WhisperLM: {
     image: whisperHome,
     coverCaption: 'The product website introduces the local Windows dictation app and its download. This is a website preview, not a desktop-app screenshot.',

@@ -20,7 +20,7 @@ beforeEach(() => {
 
 describe("data integrity", () => {
   test("every project has the same complete shape", () => {
-    expect(projects).toHaveLength(10);
+    expect(projects).toHaveLength(11);
     const slugs = new Set();
     projects.forEach((project) => {
       [
@@ -94,7 +94,7 @@ describe("home", () => {
     expect(screen.getAllByRole("heading", { level: 3 })
       .filter(node => projects.some(project => project.name === node.textContent))
       .map(node => node.textContent)).toEqual([
-        "Civic Sol", "WhisperLM", "Speed of Light", "Adeptia", "J-TAK",
+        "Civic Sol", "JobApply", "WhisperLM", "Speed of Light", "Adeptia", "J-TAK",
       ]);
     expect(screen.queryByRole("link", { name: "Sorcero — Medical intelligence platform" })).not.toBeInTheDocument();
     expect(screen.getByText("Product UX/UI design")).toBeInTheDocument();
@@ -130,9 +130,9 @@ describe("work", () => {
     render(<App />);
     const main = within(screen.getByRole("main"));
     const cards = () => main.getAllByRole("heading", { level: 2 });
-    expect(cards()).toHaveLength(10);
-    expect(cards().slice(0, 3).map(node => node.textContent)).toEqual([
-      "Civic Sol", "WhisperLM", "Immigration PathFinder",
+    expect(cards()).toHaveLength(11);
+    expect(cards().slice(0, 4).map(node => node.textContent)).toEqual([
+      "Civic Sol", "JobApply", "WhisperLM", "Immigration PathFinder",
     ]);
 
     fireEvent.click(screen.getByRole("button", { name: /^Mobile/ }));
@@ -142,12 +142,33 @@ describe("work", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Web/ }));
     expect(cards().map((node) => node.textContent)).toEqual([
       "Civic Sol",
+      "JobApply",
       "Immigration PathFinder",
       "Speed of Light",
     ]);
 
     fireEvent.click(screen.getByRole("button", { name: /^All/ }));
-    expect(cards()).toHaveLength(10);
+    expect(cards()).toHaveLength(11);
+  });
+
+  test("filtering keeps the matching cards in place instead of rebuilding them", () => {
+    go("/Portfolio");
+    render(<App />);
+    const card = () => screen.getByRole("link", { name: /^J-TAK/ });
+    const before = card();
+    fireEvent.click(screen.getByRole("button", { name: /^Mobile/ }));
+    expect(card()).toBe(before);
+  });
+
+  test("the toolkit announces a tool only when the visitor picks one", () => {
+    go("/About");
+    render(<App />);
+    const tool = screen.getByRole("button", { name: "Flutter" });
+    const core = document.querySelector(".orbit-core");
+    expect(core).toHaveAttribute("aria-live", "off");
+    fireEvent.click(tool);
+    expect(core).toHaveAttribute("aria-live", "polite");
+    expect(tool).toHaveAttribute("aria-pressed", "true");
   });
 
   test.each(projects.map((project) => [project.slug, project]))(

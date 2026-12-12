@@ -82,7 +82,8 @@ export default function Orbit() {
           </div>
         ))}
 
-        <div className="orbit-core" aria-live="polite">
+        {/* Announce only what the visitor picks, not the automatic rotation. */}
+        <div className="orbit-core" aria-live={locked ? "polite" : "off"}>
           <AnimatePresence mode="wait">
             <motion.div
               key={current.label}

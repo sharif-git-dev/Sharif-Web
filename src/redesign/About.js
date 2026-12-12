@@ -10,7 +10,7 @@ import {
 } from "./ui";
 import Orbit from "./Orbit";
 import { email, profile, socials, testimonials, values } from "./data";
-import portrait from "../assets/image.png";
+import portrait from "../assets/web/people/portrait.webp";
 
 export default function About() {
   return (

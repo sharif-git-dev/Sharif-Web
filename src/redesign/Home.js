@@ -24,7 +24,7 @@ import {
   services,
   testimonials,
 } from "./data";
-import portrait from "../assets/image.png";
+import portrait from "../assets/web/people/portrait.webp";
 
 const DISCIPLINES = [
   { title: "Product design", note: "SaaS, dashboards & mobile apps" },
@@ -32,7 +32,7 @@ const DISCIPLINES = [
   { title: "AI systems", note: "LLM automation & generative video" },
 ];
 
-const FEATURED_ORDER = ["Civic-Sol", "WhisperLM", "Speed-of-Light", "Adeptia", "J-Tak"];
+const FEATURED_ORDER = ["Civic-Sol", "JobApply", "WhisperLM", "Speed-of-Light", "Adeptia", "J-Tak"];
 
 export default function Home() {
   const featured = projects.filter((project) => project.featured)

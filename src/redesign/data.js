@@ -6,6 +6,10 @@
 import { projectMedia } from './projectMedia';
 
 // --- Project imagery --------------------------------------------------------
+import jobApplyTailor from "../assets/Project_img/JobApply/tailor.jpg";
+import jobApplySearch from "../assets/Project_img/JobApply/search.jpg";
+import jobApplyPipeline from "../assets/Project_img/JobApply/pipeline.jpg";
+import jobApplySettings from "../assets/Project_img/JobApply/settings.jpg";
 import whisperHome from "../assets/Project_img/WhisperLM/home.jpg";
 import whisperFeatures from "../assets/Project_img/WhisperLM/features.jpg";
 import whisperPipeline from "../assets/Project_img/WhisperLM/pipeline.jpg";
@@ -61,8 +65,8 @@ import solHero from "../assets/Project_img/SpeedOfLight/home-hero.png";
 import solSection from "../assets/Project_img/SpeedOfLight/custom-section.png";
 import solArticles from "../assets/Project_img/SpeedOfLight/articles.png";
 
-import husam from "../assets/husam.png";
-import johnny from "../assets/johnny.jpg";
+import husam from "../assets/web/people/avatar-husam.webp";
+import johnny from "../assets/web/people/avatar-johnny.webp";
 
 // --- Identity ---------------------------------------------------------------
 export const email = "info@sharifjamo.com";
@@ -118,6 +122,83 @@ export const collaborators = [
 // Every project uses exactly the same shape so every case study renders the
 // same way: meta → cover → overview → deliverables → gallery → next.
 const projectEntries = [
+  {
+    slug: "JobApply",
+    name: "JobApply",
+    title: "Local-first AI job application assistant",
+    category: "Web",
+    featured: true,
+    year: "Independent project",
+    role: "Creator — design, development & AI integration",
+    client: "Personal project",
+    platform: "Web app & browser extension",
+    discipline: "Full-stack web · Local-first AI",
+    summary:
+      "A privacy-first job search and application workspace that parses your resume, ranks live remote roles across job boards, tailors each application with local or cloud AI, autofills forms and tracks your pipeline.",
+    overview:
+      "JobApply turns a single resume upload into a complete job-search workflow. Built with Next.js, TypeScript and Tailwind CSS, it runs either locally on your own computer with plain JSON files or as a stateless public web app where every visitor's resume, applications and API keys stay in their own browser. It searches multiple remote job boards at once, scores postings against your profile, generates tailored cover letters, resumes and screening answers, and pairs with a browser extension that fills application forms without auto-submitting.",
+    challenge:
+      "Applying thoughtfully takes hours of repetitive work: checking scattered job boards, filtering out stale or region-locked listings, rewriting resumes and cover letters for each role, copying details into application forms and tracking where every application stands — often while handing personal career data to third-party accounts.",
+    approach:
+      "Build a dual-mode architecture that works out of the box with zero API keys or accounts. A deterministic rule parser and keyword matcher provide immediate resume extraction, fit scoring and draft templates, while an optional AI layer connects to local models (Ollama, LM Studio) or free and paid cloud providers behind a strict token-budget guard.",
+    deliverables: [
+      {
+        title: "AI application tailoring",
+        detail:
+          "Side-by-side workspace comparing the job description with an honest fit score, strengths, gaps, keywords to mirror, a tailored cover letter, a re-ordered printable PDF resume and screening-question answers.",
+      },
+      {
+        title: "Multi-board remote job search",
+        detail:
+          "Aggregated search across Remotive, Himalayas, Jobicy, Remote OK, We Work Remotely, Working Nomads, Arbeitnow and company watchlists (Greenhouse, Lever, Ashby), filtered for freshness and US/Europe remote eligibility.",
+      },
+      {
+        title: "Application pipeline & form autofill",
+        detail:
+          "A five-stage Kanban tracker from Saved to Offer, paired with a Chrome, Edge and Brave extension that fills recognized form fields from your profile while leaving final review and submission to you.",
+      },
+      {
+        title: "Local-first privacy & AI budget guard",
+        detail:
+          "Runs locally against disk files or in browser-only IndexedDB mode on Vercel, supporting Ollama, LM Studio, Gemini, Groq, OpenRouter, DeepSeek and Claude with a hard spend cap.",
+      },
+      {
+        title: "Resume parsing & profile builder",
+        detail:
+          "Extracts structured experience, education, skills and application preferences from PDF, Word or text resumes using AI or a built-in key-free parser.",
+      },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Local & cloud LLMs", "Browser extension", "IndexedDB"],
+    color: "#cde0d8",
+    image: jobApplyTailor,
+    imageFit: "cover",
+    links: {
+      live: "https://job-apply-three.vercel.app/",
+      github: "https://github.com/sharif-git-dev/JobApply",
+    },
+    gallery: [
+      {
+        src: jobApplyTailor,
+        title: "Application tailoring workspace",
+        caption: "Fit analysis, strengths, gaps and tailored materials beside the original job description.",
+      },
+      {
+        src: jobApplySearch,
+        title: "Ranked multi-board job search",
+        caption: "Live remote roles scored against the candidate's profile with matched and missing skill chips.",
+      },
+      {
+        src: jobApplyPipeline,
+        title: "Five-stage application pipeline",
+        caption: "Kanban board tracking every saved role from Saved through Applied, Interviewing, Offer and Closed.",
+      },
+      {
+        src: jobApplySettings,
+        title: "AI providers & spend guard",
+        caption: "Switch between local models, free tiers and paid APIs with a hard token-budget cap and browser backup controls.",
+      },
+    ],
+  },
   {
     slug: "WhisperLM",
     name: "WhisperLM",
@@ -790,8 +871,8 @@ const projectEntries = [
   },
 ];
 
-// Lead with the requested three projects, then newest dated work first.
-const priorityProjects = ["Civic-Sol", "WhisperLM", "Immigration-PathFinder"];
+// Lead with the requested projects, then newest dated work first.
+const priorityProjects = ["Civic-Sol", "JobApply", "WhisperLM", "Immigration-PathFinder"];
 const latestYear = project => Math.max(0, ...(project.year.match(/\d{4}/g) || []).map(Number));
 export const projects = projectEntries
   .map(project => ({ ...project, ...projectMedia[project.slug] }))

@@ -5,6 +5,7 @@ import { projectCategories, projects } from "./data";
 
 export default function Work() {
   const [category, setCategory] = useState("All");
+  const [filtered, setFiltered] = useState(false);
   const visible = projects.filter(
     (project) => category === "All" || project.category === category,
   );
@@ -30,7 +31,10 @@ export default function Work() {
                 type="button"
                 className="filter"
                 aria-pressed={category === name}
-                onClick={() => setCategory(name)}
+                onClick={() => {
+                  setCategory(name);
+                  setFiltered(true);
+                }}
               >
                 {category === name && (
                   <motion.span
@@ -52,8 +56,8 @@ export default function Work() {
           </span>
         </div>
 
-        {/* Re-keyed per filter so the visible cards animate in together. */}
-        <div className="project-grid" key={category}>
+        {/* Cards that stay keep their place in the DOM; only new ones fade in. */}
+        <div className="project-grid">
           {visible.map((project, i) => (
             <ProjectCard
               key={project.slug}
@@ -61,7 +65,8 @@ export default function Work() {
               index={i}
               heading="h2"
               onMount
-              delay={Math.min(i, 5) * 0.06}
+              quick={filtered}
+              delay={filtered ? 0 : Math.min(i, 5) * 0.06}
             />
           ))}
         </div>
